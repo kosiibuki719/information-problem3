@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>情報2 第3回 定着確認クイズ(選択式)</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f6f9; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 30px; }
+        .section-title { background: #2c3e50; color: #fff; padding: 10px 15px; border-radius: 5px; margin-top: 40px; font-size: 1.15em; font-weight: bold; }
+        .q-box { margin-bottom: 25px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fcfdfd; }
+        .q-text { font-weight: bold; font-size: 1.05em; color: #2d3748; margin-bottom: 15px; }
+        
+        /* 選択肢のスタイリング */
+        .options-list { list-style: none; padding-left: 0; margin: 0 0 15px 0; }
+        .options-list li { margin-bottom: 8px; }
+        .options-list label { display: block; padding: 10px 15px; background: #fff; border: 2px solid #cbd5e0; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .options-list label:hover { background: #edf2f7; border-color: #a0aec0; }
+        .options-list input[type="radio"] { margin-right: 10px; transform: scale(1.1); }
+        
+        /* ボタンと結果 */
+        .btn-area { text-align: center; margin: 40px 0; }
+        .btn-submit { background: #3498db; color: white; border: none; padding: 15px 50px; font-size: 1.2em; font-weight: bold; border-radius: 30px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-submit:hover { background: #2980b9; transform: translateY(-2px); }
+        .score-board { display: none; text-align: center; background: #e6fffa; border: 2px solid #319795; color: #234e52; padding: 20px; border-radius: 8px; font-size: 1.5em; font-weight: bold; margin-bottom: 30px; }
+        .result { margin-top: 10px; font-weight: bold; display: none; padding: 10px 15px; border-radius: 6px; }
+        .correct { background: #c6f6d5; color: #22543d; border-left: 6px solid #38a169; }
+        .incorrect { background: #fed7d7; color: #742a2a; border-left: 6px solid #e53e3e; }
+        .commentary { display: none; background: #fffaf0; border: 1px solid #feebc8; color: #744210; padding: 12px; border-radius: 6px; margin-top: 8px; font-size: 0.95em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>2026年度 情報2：第3回定着確認 クイズ集 (4択選択式)</h1>
+    <div id="scoreBoard" class="score-board"></div>
+
+    <form id="quizForm">
+        
+        <div class="section-title">【1】ビット幅と表現できる値の範囲（オーバーフロー等）</div>
+        
+        <div class="q-box" data-ans="3">
+            <div class="q-text">(8) 非負の整数値を8ビットのメモリで扱うコンピュータにおいて、10進数の計算「200 + 200」を実行したとき、得られる結果を10進数で表すとどうなるか。</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q8" value="1">① 400</label></li>
+                <li><label><input type="radio" name="q8" value="2">② 255</label></li>
+                <li><label><input type="radio" name="q8" value="3">③ 144</label></li>
+                <li><label><input type="radio" name="q8" value="4">④ 0</label></li>
+            </ul>
+            <div class="result"></div><div class="commentary">解説: 8ビットで表現できる上限は255です。200+200=400となり、256（1ビット溢れる分）を引いた 400 - 256 = <code>144</code> が残るためオーバーフローが発生します。</div>
+        </div>
+
+        <div class="q-box" data-ans="1">
+            <div class="q-text">(9) 非負の整数値の扱いに「8ビット」を採用したコンピュータがある。このコンピュータで扱うことができる非負の整数値の範囲（N）として正しいものはどれか。</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q9" value="1">① 0 ≦ N ≦ 255</label></li>
+                <li><label><input type="radio" name="q9" value="2">② -128 ≦ N ≦ 127</label></li>
+                <li><label><input type="radio" name="q9" value="3">③ 0 ≦ N ≦ 256</label></li>
+                <li><label><input type="radio" name="q9" value="4">④ 1 ≦ N ≦ 256</label></li>
+            </ul>
+            <div class="result"></div><div class="commentary">解説: 8ビットは $2^8 = 256$ 通りの表現が可能であり、非負（0以上）の整数では <code>0 〜 255</code> までの範囲を表せます。</div>
+        </div>
+
+        <div class="q-box" data-ans="2">
+            <div class="q-text">(10) 正負の整数値の扱いに対して「9ビットを使った絶対値表示形式（最上位ビットが符号、残り8ビットが絶対値）」を採用しているコンピュータがある。扱うことができる範囲として正しいものはどれか。</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q10" value="1">① -512 ≦ N ≦ 511</label></li>
+                <li><label><input type="radio" name="q10" value="2">② -255 ≦ N ≦ 255</label></li>
+                <li><label><input type="radio" name="q10" value="3">③ -256 ≦ N ≦ 255</label></li>
+                <li><label><input type="radio" name="q10" value="4">④ 0 ≦ N ≦ 511</label></li>
+            </ul>
+            <div class="result"></div><div class="commentary">解説: 最上位の1ビットを符号（+/-）に使い、残りの8ビットで絶対値（0〜255）を表すため、範囲は <code>-255 ≦ N ≦ 255</code> となります（+0と-0が存在します）。</div>
+        </div>
+
+        <div class="q-box" data-ans="4">
+            <div class="q-text">(11) 正負の整数値の扱いに対して「9ビットを使った補数表現（2の補数表現）」を採用しているコンピュータがある。扱うことができる範囲として正しいものはどれか。</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q11" value="1">① -255 ≦ N ≦ 255</label></li>
+                <li><label><input type="radio" name="q11" value="2">② -256 ≦ N ≦ 256</label></li>
+                <li><label><input type="radio" name="q11" value="3">③ -512 ≦ N ≦ 511</label></li>
+                <li><label><input type="radio" name="q11" value="4">④ -256 ≦ N ≦ 255</label></li>
+            </ul>
+            <div class="result"></div><div class="commentary">解説: 9ビットの2の補数表現では、負の数が正の数より1つ多く表現できる特性があるため、 $-2^{9-1} ≦ N ≦ 2^{9-1} - 1$ すなわち <code>-256 ≦ N ≦ 255</code> となります。</div>
+        </div>
+
+        <div class="section-title">【2】2進数による有限小数の判別</div>
+
+        <div class="q-box" data-ans="1">
+            <div class="q-text">(12) 10進数で示した「①0.4、②0.75、③0.3125、④0.1、⑤0.25、⑥0.5」のうち、2進数に変換したときに【有限小数】で完全に表現できる組み合わせを選べ。</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q12" value="1">① ②, ③, ⑤, ⑥</label></li>
+                <li><label><input type="radio" name="q12" value="2">② ①, ④</label></li>
+                <li><label><input type="radio" name="q12" value="3">③ ②, ⑤, ⑥ のみ</label></li>
+                <li><label><input type="radio" name="q12" value="4">④ すべて有限小数になる</label></li>
+            </ul>
+            <div class="result"></div><div class="commentary">解説: 2進数で有限小数になるのは、分母を $2^n$（2, 4, 8, 16, 32...）の形で表せる数だけです。0.75(=3/4)、0.3125(=5/16)、0.25(=1/4)、0.5(=1/2)は有限小数ですが、0.4や0.1は分母に5の因数が入るため循環小数（無限小数）になります。</div>
+        </div>
+
+        <div class="section-title">【3】講義ノート前半の重要演習テーマ</div>
+
+        <div class="q-box" data-ans="2">
+            <div class="q-text">(13) 2進数「1101」を10進数に変換したときの正しい値はどれか。</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q13" value="1">① 11</label></li>
+                <li><label><input type="radio" name="q13" value="2">② 13</label></li>
+                <li><label><input type="radio" name="q13" value="3">③ 15</label></li>
+                <li><label><input type="radio" name="q13" value="4">④ 26</label></li>
+            </ul>
+            <div class="result"></div><div class="commentary">解説: 各桁の重みを足します。 $1\times8 + 1\times4 + 0\times2 + 1\times1 = 8 + 4 + 0 + 1 = 13$ です。</div>
+        </div>
+
+        <div class="q-box" data-ans="3">
+            <div class="q-text">(14) 8ビットの「2の補数表現」において、10進数の「-3」を2進数で表現したとき、正しいものはどれか。</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q14" value="1">① 10000011</label></li>
+                <li><label><input type="radio" name="q14" value="2">② 11111100</label></li>
+                <li><label><input type="radio" name="q14" value="3">③ 11111101</label></li>
+                <li><label><input type="radio" name="q14" value="4">④ 11111110</label></li>
+            </ul>
+            <div class="result"></div><div class="commentary">解説: +3の2進数「00000011」の全ビットを反転させ「11111100」とし、それに1を加えることで「11111101」が得られます。</div>
+        </div>
+
+        <div class="btn-area">
+            <button type="button" class="btn-submit" onclick="gradeQuiz()">クイズを採点する</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function gradeQuiz() {
+    let score = 0;
+    const questions = document.querySelectorAll('.q-box');
+    
+    questions.forEach(box => {
+        let resultDiv = box.querySelector('.result');
+        let comDiv = box.querySelector('.commentary');
+        let correctVal = box.getAttribute('data-ans');
+        
+        // チェックされたラジオボタンを取得
+        let selected = box.querySelector('input[type="radio"]:checked');
+        
+        if (selected && selected.value === correctVal) {
+            score++;
+            resultDiv.className = "result correct";
+            resultDiv.innerText = "〇 正解！";
+        } else {
+            resultDiv.className = "result incorrect";
+            resultDiv.innerText = "× 不正解";
+        }
+        resultDiv.style.display = "block";
+        comDiv.style.display = "block";
+    });
+
+    // 総合スコア表示
+    let board = document.getElementById('scoreBoard');
+    board.innerText = `採点完了： ${score} / ${questions.length} 問正解！ (正解率: ${Math.round(score/questions.length*100)}%)`;
+    board.style.display = "block";
+
+    // トップにスムーズスクロール
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>
